@@ -211,3 +211,18 @@ legend{font-weight:600;padding:0;margin-bottom:2px}
 @media(max-width:1200px){.rozetler{grid-template-columns:repeat(2,minmax(0,1fr))}.ara{width:220px}}
 @media(max-width:1000px){.ara{width:auto;flex:1;order:3}.dil{order:4}}
 @media(max-width:640px){.ust nav{width:100%;order:2;overflow-x:auto}.ust nav a{white-space:nowrap}.rozetler,.satir{grid-template-columns:minmax(0,1fr)}.devam{flex-wrap:wrap}.devam .dugme{width:100%;margin:0}.devam img{width:96px;height:54px}.bildirim{right:12px;bottom:12px}}
+/* Hareketli kapak */
+.canli{position:absolute;inset:0;overflow:hidden;container-type:size;opacity:0;transition:opacity .6s}
+.canli.hazir{opacity:1}
+.kadraj{--u:max(100cqw/1280,100cqh/720);position:absolute;left:50%;top:50%;width:calc(1280*var(--u));height:calc(720*var(--u));transform:translate(-50%,-50%);overflow:hidden}
+.kadraj i{position:absolute;display:block}
+.bant{left:0;background-repeat:repeat-x;animation:bant linear infinite;will-change:transform}
+@keyframes bant{to{transform:translateX(var(--kay))}}
+.kisi{animation:kare-x infinite,kare-y infinite}
+@keyframes kare-x{from{background-position-x:0}to{background-position-x:var(--sx)}}
+@keyframes kare-y{from{background-position-y:0}to{background-position-y:var(--sy)}}
+.buhar{top:calc(520*var(--u));width:calc(260*var(--u));height:calc(150*var(--u));background:radial-gradient(closest-side,#ffe9c4,transparent);opacity:0;animation:buhar 8.3s linear infinite}
+@keyframes buhar{50%{opacity:.2}to{transform:translate(calc(120*var(--u)),calc(-200*var(--u))) scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.canli{display:none}}
+@container (max-aspect-ratio:1/1){.kadraj{left:62cqw;transform:translate(-70.6%,-50%)}}
+.sahne .canli::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,6,16,.86),rgba(10,6,16,.4) 42%,transparent 70%)}

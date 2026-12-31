@@ -67,6 +67,22 @@
   let tur = '', onbellek = {}, sonSayfa = null, otomatik = false, dilBekliyor = false;
   const filigran = o => o.erkenErisim ? `<span class="filigran">${M.erken}</span>` : '';
 
+  /* ---------- Hareketli kapak ---------- */
+  const kapakCiz = o => `<img src="${o.kapak}" alt="">` + (o.sahne ? `<div class="canli" data-canli="${o.id}" aria-hidden="true"></div>` : '');
+  const birim = n => `calc(${n} * var(--u))`;
+  function canlandir(kok) {
+    for (const k of kok.querySelectorAll('.canli:empty')) {
+      const s = OYUNLAR.find(o => o.id === k.dataset.canli).sahne, c = s.kisi;
+      const kutu = (sinif, x, ek) => `<i class="${sinif}" style="width:${birim(x.en)};height:${birim(x.boy)};top:${birim(x.ust)};${ek}"></i>`;
+      const html = `<div class="kadraj">${s.bantlar.map(b => kutu('bant', { ...b, en: b.en * 3 }, `background-image:url(${tam(b.resim)});background-size:${birim(b.en)} 100%;--kay:${birim(-b.en)};animation-duration:${b.sn}s`)).join('')}
+        ${s.buhar ? [0, 1, 2, 3, 4, 5, 6].map(i => `<i class="buhar" style="left:${birim(i * 200 - 60)};animation-delay:${-i * 3.1 % 8.3}s"></i>`).join('') : ''}
+        ${c ? kutu('kisi', c, `left:${birim(c.sol)};background-image:url(${tam(c.resim)});background-size:${c.sutun * 100}% ${c.satir * 100}%;--sx:${birim(-c.en * c.sutun)};--sy:${birim(-c.boy * c.satir)};animation-duration:${c.sn / c.satir}s,${c.sn}s;animation-timing-function:steps(${c.sutun}),steps(${c.satir})`) : ''}</div>`;
+      /* Resimler inmeden gösterme: o ana kadar düz kapak durur */
+      Promise.all([...s.bantlar.map(b => b.resim), ...(c ? [c.resim] : [])].map(y => { const i = new Image(); i.src = tam(y); return i.decode() }))
+        .then(() => { k.innerHTML = html; k.classList.add('hazir') }, () => {});
+    }
+  }
+
   /* ---------- Üst menü, alt yazı ---------- */
   const nav = $('nav', ust);
   const dilKutu = document.createElement('div');
@@ -176,10 +192,11 @@
     const l = OYUNLAR.filter(o => (!tur || o.turler.includes(tur)) && kucult([o.ad, metin(o, 'kisa'), ...o.turler.map(cev)].join(' ')).includes(q));
     const mozaik = !q && !tur && l.length > 3;
     $('#liste').innerHTML = l.length ? `<div class="vitrin${mozaik ? ' mozaik' + (l.length === 4 ? ' dort' : l.length > 5 ? ' son' + (l.length - 5) % 4 : '') : ''}">${l.map(o => `
-      <a class="oyun" href="#/oyun/${o.id}"><img src="${o.kapak}" alt="">${filigran(o)}<div class="yazi"><h2>${kacis(o.ad)}</h2>
+      <a class="oyun" href="#/oyun/${o.id}">${kapakCiz(o)}${filigran(o)}<div class="yazi"><h2>${kacis(o.ad)}</h2>
       <div class="bilgi"><span>${kacis(cevListe(o.turler))}</span><span class="yildiz" data-puan="${o.id}"></span></div>
       <p class="kisa">${kacis(metin(o, 'kisa'))}</p><span class="dugme" aria-hidden="true">${OYNA}${M.git}</span></div></a>`).join('')}</div>`
       : `<p class="bos">${M.bos}</p>`;
+    canlandir($('#liste'));
     $('#sonuc').textContent = M.sonuc(l.length);
     for (const o of l) yorumlariGetir(o.id).then(y => {
       const e = $(`[data-puan="${o.id}"]`); if (e && y.length) e.textContent = `★ ${sayi(ortalama(y))}`;
@@ -234,9 +251,9 @@
 
     const sahne = $('.sahne'), kapat = $('[data-is=kapat]', ana);
     const perde = () => {
-      sahne.innerHTML = `<img src="${o.kapak}" alt="">${filigran(o)}<div class="perde"><h1>${kacis(o.ad)}</h1><p>${kacis(metin(o, 'kisa'))}</p>
+      sahne.innerHTML = `${kapakCiz(o)}${filigran(o)}<div class="perde"><h1>${kacis(o.ad)}</h1><p>${kacis(metin(o, 'kisa'))}</p>
         <div class="sira"><button class="dugme" type="button" data-oyna="">${OYNA}${M.oyna}</button><button class="dugme ikinci" type="button" data-oyna="tam">${M.tamOyna}</button></div></div>`;
-      kapat.hidden = true;
+      kapat.hidden = true; canlandir(sahne);
     };
     const baslat = () => {
       if ($('iframe', sahne)) return;

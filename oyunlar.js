@@ -39,6 +39,16 @@ const OYUNLAR = [
   {
     id: "peron-11",
     fragman: "video/peron-11.mp4",
+    // Hareketli kapak: 1280x720 sahne. Bantlar yana akar, sn = bir turun süresi.
+    sahne: {
+      bantlar: [
+        { resim: "img/hareket/peron-a.webp", en: 1280, boy: 720, ust: 0, sn: 87 },
+        { resim: "img/hareket/peron-b.webp", en: 1240, boy: 280, ust: 320, sn: 31.35 },
+        { resim: "img/hareket/peron-c.webp", en: 1200, boy: 160, ust: 560, sn: 26.09 }
+      ],
+      kisi: { resim: "img/hareket/peron-yolcu.webp", en: 228, boy: 498, sol: 790, ust: 186, sutun: 8, satir: 4, sn: 1.164 },
+      buhar: true
+    },
     ad: "Peron 11",
     turler: ["Hikâye", "Bulmaca"],
     adres: "https://zlothex.github.io/Peron11/",
