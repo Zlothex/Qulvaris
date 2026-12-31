@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qulvaris: tarayıcıda oynanan oyunlar</title>
+<meta name="description" content="Qulvaris Studios oyunlarını tarayıcında ücretsiz oyna. Kurulum ve üyelik gerekmez.">
+<meta name="theme-color" content="#04030d">
+<meta property="og:title" content="Qulvaris">
+<meta property="og:description" content="Tarayıcıda ücretsiz oynanan oyunlar. Kurulum ve üyelik gerekmez.">
+<meta property="og:image" content="https://zlothex.github.io/Qulvaris/img/paylasim.jpg">
+<meta property="og:url" content="https://zlothex.github.io/Qulvaris/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/simge-180.png">
+<link rel="preload" href="fonts/orbitron-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <a class="marka" href="#/" aria-label="Qulvaris ana sayfa">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#halkalar"/></svg>
+    <span>QULVARIS</span>
+  </a>
+  <nav aria-label="Ana menü"><a href="#/">Oyunlar</a><a href="#/yakinda">Yakında</a></nav>
+  <label class="ara"><span class="gizli">Oyun ara</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <input id="ara" type="search" placeholder="Oyun ara" autocomplete="off"></label>
+</header>
+<main id="icerik" tabindex="-1"></main>
+<footer class="alt"><span>© 2026 Qulvaris Studios. Tüm hakları saklıdır.</span><a href="https://www.youtube.com/@zlothex" target="_blank" rel="noopener">YouTube</a></footer>
+<dialog id="buyut" aria-label="Ekran görüntüsü"><img alt=""><button type="button" data-is="onceki" aria-label="Önceki görüntü">‹</button><button type="button" data-is="sonraki" aria-label="Sonraki görüntü">›</button><button type="button" data-is="kapat" aria-label="Kapat">×</button></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gecis" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ee7ff"/><stop offset="1" stop-color="#9b5cff"/></linearGradient></defs>
+  <symbol id="halkalar" viewBox="0 0 120 120">
+    <g fill="none"><circle cx="60" cy="60" r="15" stroke="#5ae6f2" stroke-width="4.6"/><circle cx="60" cy="60" r="25" stroke="#7446c0" stroke-width="4"/><circle cx="60" cy="60" r="35" stroke="#347f8f" stroke-width="3.4"/><circle cx="60" cy="60" r="44" stroke="#3b2468" stroke-width="2.6"/></g>
+    <circle cx="60" cy="60" r="7" fill="url(#gecis)"/>
+    <g class="uydu"><circle cx="60" cy="8" r="6" fill="url(#gecis)"/><circle cx="15" cy="86" r="6" fill="url(#gecis)"/><circle cx="105" cy="86" r="6" fill="url(#gecis)"/></g>
+  </symbol>
+</svg>
+<noscript><p style="padding:48px">Oyunları görmek için tarayıcında JavaScript'i aç.</p></noscript>
+<script src="oyunlar.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

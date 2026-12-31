@@ -1,0 +1,107 @@
+/* ---------------------------------------------------------------
+   Sitenin bütün içeriği bu dosyada. Yeni oyun eklemek için
+   OYUNLAR içindeki bir bloğu kopyalayıp bilgilerini değiştir.
+   --------------------------------------------------------------- */
+
+const AYARLAR = {
+  // Firebase Realtime Database adresi. Boşsa yorumlar kapalı görünür.
+  // Örnek: "https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app"
+  firebase: "",
+  // Aynı tarayıcıdan aynı oyuna kaç saatte bir yorum yazılabilir
+  yorumBekleme: 24
+};
+
+const OYUNLAR = [
+  {
+    id: "fast-lane-kings",
+    ad: "Fast Lane Kings",
+    turler: ["Yarış"],
+    adres: "https://zlothex.github.io/Fast-Lane-Kings/",
+    kapak: "img/flk-kapak.webp",
+    kisa: "500 dolar ve paslı bir Hurda 84 ile başla, şehrin beş çetesini yen.",
+    uzun: "Açık haritada gez, sokak yarışlarına gir, kazandığın parayla arabanı topla. Drift, drag, sprint ve polis kovalamacaları seni bekliyor. Patronu yenersen bölge senin olur.",
+    ozellikler: [
+      "5 bölümlük kariyer, 30 sokak yarışı ve 5 patron",
+      "19 semt, 4 köprü ve bir tünelden oluşan harita",
+      "14 araba, her birinin kendi motor sesi ve kokpiti var",
+      "Boya, jant, turbo, nitro ve gövde kitleri",
+      "Yağmur, kar, sis ve gece-gündüz döngüsü",
+      "Tekrar izleme ve foto modu"
+    ],
+    tuslar: [["Gaz, fren", "W S"], ["Direksiyon", "A D"], ["Drift", "Boşluk"], ["Nitro", "Shift"], ["Kamera", "C"], ["Arkaya bak", "R"], ["Etkileşim", "E"], ["Harita", "M"], ["Yola dön", "T"], ["Vites düşür, yükselt", "Z X"], ["Duraklat", "P"]],
+    diller: "Türkçe, İngilizce",
+    kol: true,
+    resimler: ["img/flk-1.webp", "img/flk-2.webp", "img/flk-3.webp", "img/flk-4.webp"]
+  },
+  {
+    id: "bring-it-broken",
+    ad: "Bring It Broken",
+    turler: ["Simülasyon"],
+    adres: "https://zlothex.github.io/Bring-It-Broken/",
+    kapak: "img/bib-kapak.webp",
+    kisa: "Küçük bir tamir dükkânı işlet. Sök, temizle, lehimle, müşteriyle pazarlık et.",
+    uzun: "Bozuk telefonlar, saatler ve bilgisayarlar tezgâhına geliyor. Cihazı çevir, vidaları sök, arızalı parçayı bul ve yenisini tak. Müşterinin yüzünü oku, fiyatta anlaş, akşam dükkânı kilitleyip eve dön.",
+    ozellikler: [
+      "Her markanın içi farklı: üç kameralı telefonun kapağının altında gerçekten üç kamera var",
+      "Su hasarı, lehim, mikroskop altında çip değişimi",
+      "Oyun bilgisayarı topla, vitrine koy ve sat",
+      "Karşı sokaktaki rakip dükkânla yarış",
+      "Mahalle haritasından evlere tamire git",
+      "Bir kez açtıktan sonra internetsiz oynanır"
+    ],
+    tuslar: [["Tut, çevir, sök", "Fare"], ["Oyun kolu", "Düğmeler ekranda görünür"]],
+    diller: "Türkçe, İngilizce, Almanca",
+    kol: true,
+    resimler: ["img/bib-1.webp", "img/bib-2.webp", "img/bib-3.webp", "img/bib-4.webp"]
+  },
+  {
+    id: "the-drained",
+    ad: "The Drained",
+    turler: ["Korku", "Hikâye"],
+    adres: "https://zlothex.github.io/The-Drained/",
+    kapak: "img/drained-kapak.webp",
+    kisa: "312 kişi bir gecede kayboldu. Göl çekildi, kasaba geri geldi.",
+    uzun: "11 Ekim 1987, saat 21.47. Cedar Hollow'da kilise çanı bir kez çaldı ve bütün ışıklar söndü. Sabah kasabada kimse yoktu. Yıllar sonra göl boşaltıldı. Sen gazeteci Dean Walker'sın, deden de o gece kaybolanlardan biriydi.",
+    ozellikler: [
+      "Gerçek gölge düşüren el feneri; her gölgenin bir sahibi yok",
+      "10 bölümlük hikâye ve üç farklı son",
+      "Topladığın ipuçlarını kanıt panosunda birleştir",
+      "Dolaba saklan, ayak sesleri durunca nefesini tut",
+      "Sesin geldiği yönü duyarsın; kulaklıkla oyna"
+    ],
+    tuslar: [["Yürü", "W A S D"], ["Bak", "Fare"], ["Koş", "Shift"], ["Etkileşim, saklan", "E"], ["El feneri", "F"], ["Flaş", "C"], ["Ateş et", "Sol tık"], ["Şarjör", "R"], ["İlk yardım", "Q"], ["Zıpla, nefes tut", "Boşluk"], ["Duraklat", "P"]],
+    diller: "Türkçe, İngilizce",
+    kol: true,
+    uyari: "Korku, ani irkiltmeler, yanıp sönen ışıklar ve kan içerir. Küçük çocuklar ve ışığa duyarlı epilepsisi olanlar için uygun değildir.",
+    resimler: ["img/drained-1.webp", "img/drained-2.webp", "img/drained-3.webp", "img/drained-4.webp"]
+  },
+  {
+    id: "snip-glow",
+    ad: "Snip & Glow",
+    turler: ["Simülasyon"],
+    adres: "https://zlothex.github.io/Snip-Glow/",
+    kapak: "img/snip-kapak.webp",
+    kisa: "Kendi kuaför, güzellik ve makyaj salonunu kur.",
+    uzun: "Saçı istediğin yerden kes, pigment karıştırıp boya, makyajı ve tırnakları tamamla. Müşteriyle pazarlık et, bahşişini topla ve salonunu dilediğin gibi döşe.",
+    ozellikler: [
+      "Serbest kesen makas, tel tel boyama, fön ve maşa",
+      "Cilt bakımı, tıraş, makyaj ve tırnak tasarımı",
+      "28 eşyayla 3D salon dekoru",
+      "Gelin, mezuniyet ve defile müşterileri",
+      "Önce ve sonra karşılaştırması, fotoğraf albümü",
+      "Baskısız oynamak için serbest stil modu"
+    ],
+    tuslar: [["Bütün aletler", "Fare"]],
+    diller: "Türkçe, İngilizce",
+    kol: false,
+    resimler: ["img/snip-1.webp", "img/snip-2.webp", "img/snip-3.webp", "img/snip-4.webp"]
+  }
+];
+
+/* Yakında bölümü. Çıkış günü belli olunca tarih: "2027-02-01" yaz,
+   geri sayım kendiliğinden görünür. */
+const YAKINDA = [
+  { ad: "Peron 11", tur: "Hikâye", kapak: "img/peron-kapak.webp", kisa: "1961. Tahta bir bavul, bir tren, kayıp bir ağabey.", tarih: "" },
+  { ad: "Korean Game", tur: "Hikâye", kapak: "img/korean-kapak.webp", kisa: "Yüz borçlu, on gün, on oyun. Maskelerden biri kardeşin.", tarih: "" },
+  { ad: "Five Days on Titanic", tur: "Hikâye", kapak: "img/titanic-kapak.webp", kisa: "1912. Beş gün, yirmi filika, bir şans.", tarih: "" }
+];
