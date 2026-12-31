@@ -8,11 +8,47 @@
         "$yorum": {
           ".write": "$oyun.matches(/^[a-z0-9-]{1,40}$/) && !data.exists() && newData.exists()",
           ".validate": "newData.hasChildren(['puan', 'metin', 'zaman'])",
-          "ad": { ".validate": "newData.isString() && newData.val().length <= 24" },
-          "puan": { ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5)" },
-          "metin": { ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 500" },
-          "zaman": { ".validate": "newData.val() === now" },
-          "$diger": { ".validate": false }
+          "ad": {
+            ".validate": "newData.isString() && newData.val().length <= 24"
+          },
+          "puan": {
+            ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5)"
+          },
+          "metin": {
+            ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 500"
+          },
+          "zaman": {
+            ".validate": "newData.val() === now"
+          },
+          "$diger": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "hatalar": {
+      "$oyun": {
+        "$hata": {
+          ".write": "$oyun.matches(/^[a-z0-9-]{1,40}$/) && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['tur', 'tarayici', 'zaman'])",
+          "tur": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "metin": {
+            ".validate": "newData.isString() && newData.val().length <= 500"
+          },
+          "surum": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "tarayici": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "zaman": {
+            ".validate": "newData.val() === now"
+          },
+          "$diger": {
+            ".validate": false
+          }
         }
       }
     }

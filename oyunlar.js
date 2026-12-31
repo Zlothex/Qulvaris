@@ -15,6 +15,7 @@ const AYARLAR = {
 const OYUNLAR = [
   {
     id: "fast-lane-kings",
+    fragman: "video/fast-lane-kings.mp4",
     erkenErisim: true,
     ad: "Fast Lane Kings",
     turler: ["Yarış"],
@@ -37,6 +38,7 @@ const OYUNLAR = [
   },
   {
     id: "peron-11",
+    fragman: "video/peron-11.mp4",
     ad: "Peron 11",
     turler: ["Hikâye", "Bulmaca"],
     adres: "https://zlothex.github.io/Peron11/",
@@ -57,6 +59,7 @@ const OYUNLAR = [
   },
   {
     id: "bring-it-broken",
+    fragman: "video/bring-it-broken.mp4",
     erkenErisim: true,
     ad: "Bring It Broken",
     turler: ["Simülasyon"],
@@ -79,6 +82,7 @@ const OYUNLAR = [
   },
   {
     id: "the-drained",
+    fragman: "video/the-drained.mp4",
     erkenErisim: true,
     ad: "The Drained",
     turler: ["Korku", "Hikâye"],
@@ -101,6 +105,7 @@ const OYUNLAR = [
   },
   {
     id: "snip-glow",
+    fragman: "video/snip-glow.mp4",
     erkenErisim: true,
     ad: "Snip & Glow",
     turler: ["Simülasyon"],
@@ -123,8 +128,9 @@ const OYUNLAR = [
   },
   {
     id: "five-days-on-titanic",
+    fragman: "video/five-days-on-titanic.mp4",
     ad: "Five Days on Titanic",
-    turler: ["Hikâye"],
+    turler: ["Hikâye", "Bulmaca"],
     adres: "https://zlothex.github.io/FiveDaysOnTitanic/",
     kapak: "img/titanic-kapak.webp",
     kisa: "1912. Beş gün, yirmi filika, bir şans.",
@@ -142,6 +148,7 @@ const OYUNLAR = [
   },
   {
     id: "korean-game",
+    fragman: "video/korean-game.mp4",
     erkenErisim: true,
     ad: "Korean Game",
     turler: ["Hikâye"],
@@ -163,8 +170,101 @@ const OYUNLAR = [
   }
 ];
 
+/* fragman: video dosyası ya da YouTube linki olabilir. */
+
 /* Yakında bölümü. Liste boşsa bölüm sitede görünmez. Çıkış günü belli olunca tarih: "2027-02-01" yaz,
    geri sayım kendiliğinden görünür. */
 const YAKINDA = [
   // { ad: "Oyun adı", kapak: "img/resim.webp", kisa: "Tek cümlelik tanıtım.", tarih: "2027-02-01" }
 ];
+
+/* Yenilikler sayfası. En yeni güncellemeyi en üste ekle. */
+const YENILIKLER = [
+  { oyun: "peron-11", surum: "", tarih: "2026-12-31",
+    tr: ["Pasaport damgaları ve hatıra defteri", "Jetonlu telefon ve yaz yolu", "Finalden sonra kişisel kartpostal", "Yeni müzikler ve dönem fotoğrafları"],
+    en: ["Passport stamps and a keepsake book", "Coin phone and the summer road", "A personal postcard after the ending", "New music and period photos"],
+    de: ["Passstempel und ein Erinnerungsbuch", "Münztelefon und die Sommerstrecke", "Eigene Postkarte nach dem Finale", "Neue Musik und Fotos aus der Zeit"] },
+  { oyun: "fast-lane-kings", surum: "3.3.0", tarih: "2026-12-29",
+    tr: ["Karanlık garaj stüdyosu ve yeni menüler", "Daha gerçekçi gece şehri ve ıslak yol", "Dükkânlara arabayla içeri girme", "Kazada kopan tampon ve kaput"],
+    en: ["Dark garage studio and new menus", "More realistic night city and wet roads", "Drive straight into the shops", "Bumpers and hoods that break off in a crash"],
+    de: ["Dunkles Garagenstudio und neue Menüs", "Realistischere Nachtstadt und nasse Straßen", "Mit dem Auto direkt in die Läden fahren", "Stoßstangen und Hauben, die beim Unfall abreißen"] },
+  { oyun: "five-days-on-titanic", surum: "1.8", tarih: "2026-12-29",
+    tr: ["Almanca, İspanyolca ve Fransızca", "İlk gün için ipuçları", "Animasyonlu mini oyun sahneleri", "Kaptanla tanışma, dans ve yemek saatleri"],
+    en: ["German, Spanish and French", "Tips for the first day", "Animated mini-game scenes", "Meet the captain, dancing and meal times"],
+    de: ["Deutsch, Spanisch und Französisch", "Tipps für den ersten Tag", "Animierte Minispiel-Szenen", "Treffen mit dem Kapitän, Tanz und Essenszeiten"] },
+  { oyun: "bring-it-broken", surum: "0.34", tarih: "2026-12-28",
+    tr: ["Ustanın önlüğüyle daha zengin hikâye", "Çırağa görev verme", "Gün sonu özeti ve azalan stok uyarısı", "Çökme düzeltmeleri"],
+    en: ["A richer story around the master's apron", "Tasks for your apprentice", "Day summary and low-stock warning", "Crash fixes"],
+    de: ["Mehr Geschichte rund um die Schürze des Meisters", "Aufgaben für deinen Lehrling", "Tagesübersicht und Warnung bei wenig Vorrat", "Abstürze behoben"] },
+  { oyun: "snip-glow", surum: "1.2.0", tarih: "2026-12-28",
+    tr: ["Daha doğal saç ve sakal", "Yeni güncelleme ekranı"],
+    en: ["More natural hair and beards", "New update screen"],
+    de: ["Natürlichere Haare und Bärte", "Neuer Update-Bildschirm"] },
+  { oyun: "fast-lane-kings", surum: "3.1.0", tarih: "2026-12-28",
+    tr: ["Araba sınıfları ve karşılaştırma", "Zorluk seçimi ve sürüş yardımı", "Günün yarışı ve arkadaşla kapışma kodları"],
+    en: ["Car classes and comparison", "Difficulty levels and driving assist", "Race of the day and challenge codes for friends"],
+    de: ["Fahrzeugklassen und Vergleich", "Schwierigkeitsgrade und Fahrhilfe", "Rennen des Tages und Codes für Duelle mit Freunden"] },
+  { oyun: "the-drained", surum: "4.6", tarih: "2026-12-24",
+    tr: ["Gerçekçi mobilyalar", "Baştan yapılan fırtına", "Yenilenen yaratıklar"],
+    en: ["Realistic furniture", "Rebuilt storms", "Remade creatures"],
+    de: ["Realistische Möbel", "Neu gebaute Stürme", "Überarbeitete Kreaturen"] },
+  { oyun: "korean-game", surum: "4.1", tarih: "2026-12-24",
+    tr: ["Modern Kore şehri", "Vapurda tanışma sahneleri", "Üç yeni karakter"],
+    en: ["A modern Korean city", "Introductions on the ferry", "Three new characters"],
+    de: ["Eine moderne koreanische Stadt", "Kennenlernen auf der Fähre", "Drei neue Figuren"] }
+];
+
+/* Oyun metinlerinin İngilizce ve Almancası. Çevirisi olmayan metin Türkçe görünür. */
+const CEVIRI = {
+  "fast-lane-kings": {
+    en: { kisa: "Start with 500 dollars and a rusty Hurda 84, then beat the city's five crews.",
+      uzun: "Roam the open map, enter street races and put your winnings into your car. Drift, drag, sprints and police chases are waiting. Beat the boss and the district is yours.",
+      ozellikler: ["A 5-chapter career with 30 street races and 5 bosses", "A map with 19 districts, 4 bridges and a tunnel", "14 cars, each with its own engine sound and cockpit", "Paint, rims, turbo, nitro and body kits", "Rain, snow, fog and a day-night cycle", "Replays and photo mode"] },
+    de: { kisa: "Starte mit 500 Dollar und einem rostigen Hurda 84 und besiege die fünf Crews der Stadt.",
+      uzun: "Erkunde die offene Karte, fahr Straßenrennen und steck das Preisgeld in dein Auto. Drift, Drag, Sprints und Verfolgungsjagden warten. Besiegst du den Boss, gehört das Viertel dir.",
+      ozellikler: ["Karriere in 5 Kapiteln mit 30 Straßenrennen und 5 Bossen", "Karte mit 19 Vierteln, 4 Brücken und einem Tunnel", "14 Autos, jedes mit eigenem Motorsound und Cockpit", "Lack, Felgen, Turbo, Nitro und Bodykits", "Regen, Schnee, Nebel und Tag-Nacht-Wechsel", "Wiederholungen und Fotomodus"] } },
+  "peron-11": {
+    en: { kisa: "1961. A wooden suitcase, a train, a missing older brother.",
+      uzun: "In the attic of her grandfather Yusuf, Elif finds a locked suitcase. When it opens you are back in 1961: catch the train from Sirkeci to Munich and find your way in a country whose language you don't speak.",
+      ozellikler: ["A 5-chapter story full of puzzles and running", "A keepsake book with real period photos and 8 mm films", "18 stamps to collect in your passport", "Your own postcard after the ending", "Plays offline once you have opened it"] },
+    de: { kisa: "1961. Ein Holzkoffer, ein Zug, ein verschwundener großer Bruder.",
+      uzun: "Auf dem Dachboden ihres Großvaters Yusuf findet Elif einen verschlossenen Koffer. Als er aufgeht, bist du im Jahr 1961: Erwische den Zug von Sirkeci nach München und finde dich in einem Land zurecht, dessen Sprache du nicht sprichst.",
+      ozellikler: ["Geschichte in 5 Kapiteln voller Rätsel und Laufszenen", "Erinnerungsbuch mit echten Fotos und 8-mm-Filmen aus der Zeit", "18 Stempel für deinen Pass", "Deine eigene Postkarte nach dem Finale", "Nach dem ersten Öffnen auch offline spielbar"] } },
+  "bring-it-broken": {
+    en: { kisa: "Run a small repair shop. Take things apart, clean, solder and haggle with customers.",
+      uzun: "Broken phones, watches and computers land on your bench. Turn the device, undo the screws, find the faulty part and fit a new one. Read the customer's face, agree on a price, then lock up and head home at night.",
+      ozellikler: ["Every brand is different inside: a three-camera phone really has three cameras under the cover", "Water damage, soldering and chip swaps under the microscope", "Build gaming PCs, put them in the window and sell them", "Compete with the rival shop across the street", "Drive to home repairs with the neighbourhood map", "Plays offline once you have opened it"] },
+    de: { kisa: "Führe eine kleine Reparaturwerkstatt. Zerlegen, reinigen, löten und mit Kunden feilschen.",
+      uzun: "Kaputte Handys, Uhren und Computer landen auf deiner Werkbank. Dreh das Gerät, löse die Schrauben, finde das defekte Teil und bau ein neues ein. Lies im Gesicht des Kunden, einigt euch auf einen Preis und schließ abends ab.",
+      ozellikler: ["Jede Marke sieht innen anders aus: Ein Handy mit drei Kameras hat wirklich drei unter dem Deckel", "Wasserschäden, Löten und Chiptausch unter dem Mikroskop", "Baue Gaming-PCs, stell sie ins Schaufenster und verkaufe sie", "Konkurrenz mit der Werkstatt gegenüber", "Hausbesuche über die Karte des Viertels", "Nach dem ersten Öffnen auch offline spielbar"] } },
+  "the-drained": {
+    en: { kisa: "312 people vanished in one night. The lake was drained and the town came back.",
+      uzun: "October 11, 1987, 9:47 PM. The church bell of Cedar Hollow rang once and every light went out. By morning the town was empty. Years later the lake was drained. You are the journalist Dean Walker, and your grandfather was one of the missing.",
+      ozellikler: ["A flashlight that casts real shadows, and not every shadow belongs to somebody", "A 10-chapter story with three endings", "Connect your clues on the evidence board", "Hide in a wardrobe and hold your breath when the footsteps stop", "You can hear where sounds come from, so wear headphones"],
+      uyari: "Contains horror, jump scares, flashing lights and blood. Not suitable for young children or people with photosensitive epilepsy." },
+    de: { kisa: "312 Menschen verschwanden in einer Nacht. Der See wurde abgelassen und die Stadt kam zurück.",
+      uzun: "11. Oktober 1987, 21:47 Uhr. Die Kirchenglocke von Cedar Hollow schlug einmal und alle Lichter gingen aus. Am Morgen war die Stadt leer. Jahre später wurde der See abgelassen. Du bist der Journalist Dean Walker, und dein Großvater ist einer der Vermissten.",
+      ozellikler: ["Eine Taschenlampe mit echten Schatten, und nicht jeder Schatten gehört jemandem", "Geschichte in 10 Kapiteln mit drei Enden", "Verbinde deine Hinweise an der Beweistafel", "Versteck dich im Schrank und halt den Atem an, wenn die Schritte verstummen", "Du hörst, woher Geräusche kommen: am besten mit Kopfhörern"],
+      uyari: "Enthält Horror, Schreckmomente, blinkende Lichter und Blut. Nicht geeignet für kleine Kinder und Menschen mit lichtempfindlicher Epilepsie." } },
+  "snip-glow": {
+    en: { kisa: "Build your own hair, beauty and makeup salon.",
+      uzun: "Cut hair wherever you like, mix pigments for the colour and finish the makeup and nails. Haggle with customers, collect your tips and decorate the salon your way.",
+      ozellikler: ["Free-cutting scissors, strand-by-strand colouring, blow-dryer and curling iron", "Skin care, shaving, makeup and nail design", "3D salon decor with 28 items", "Brides, graduates and fashion show customers", "Before and after comparison and a photo album", "Free style mode to play without pressure"] },
+    de: { kisa: "Bau deinen eigenen Friseur-, Beauty- und Make-up-Salon auf.",
+      uzun: "Schneide Haare, wo du willst, mische Pigmente für die Farbe und mach Make-up und Nägel fertig. Feilsche mit den Kunden, sammle Trinkgeld und richte den Salon nach deinem Geschmack ein.",
+      ozellikler: ["Frei schneidende Schere, Färben Strähne für Strähne, Föhn und Lockenstab", "Hautpflege, Rasur, Make-up und Nageldesign", "3D-Einrichtung mit 28 Gegenständen", "Kundschaft für Hochzeit, Abschlussfeier und Modenschau", "Vorher-nachher-Vergleich und Fotoalbum", "Freier Modus zum Spielen ohne Druck"] } },
+  "five-days-on-titanic": {
+    en: { kisa: "1912. Five days, twenty lifeboats, one chance.",
+      uzun: "Reach the dock before the ship leaves, then live on board for five days. Finish each day's tasks, talk to people and prepare for the last night with the choices you make.",
+      ozellikler: ["Two characters: a shipbuilder and a nanny", "25 story events and different endings", "A journal that shows what to do next", "A section on the real history of the ship"] },
+    de: { kisa: "1912. Fünf Tage, zwanzig Rettungsboote, eine Chance.",
+      uzun: "Erreiche das Dock, bevor das Schiff ablegt, und verbringe fünf Tage an Bord. Erledige die Aufgaben des Tages, sprich mit den Leuten und bereite dich mit deinen Entscheidungen auf die letzte Nacht vor.",
+      ozellikler: ["Zwei Figuren: ein Werftarbeiter und ein Kindermädchen", "25 Ereignisse und verschiedene Enden", "Ein Tagebuch, das die nächste Aufgabe zeigt", "Ein Teil über die wahre Geschichte des Schiffs"] } },
+  "korean-game": {
+    en: { kisa: "A hundred debtors, ten days, ten games. One of the masks is your brother.",
+      uzun: "Three winters ago your brother Haru left the house on a snowy night and never came back. A letter with a red seal puts you on the last ferry to Dalbit Island. Ten days, ten games: the last one left owes nothing.",
+      ozellikler: ["Ten games of patience, balance, rhythm and memory", "Design your own character: face, hair, clothes, armband", "Three endings and a secret fourth", "Play with friends using a room code", "Four difficulty levels, including Nightmare"] },
+    de: { kisa: "Hundert Schuldner, zehn Tage, zehn Spiele. Eine der Masken ist dein Bruder.",
+      uzun: "Vor drei Wintern ging dein Bruder Haru in einer verschneiten Nacht aus dem Haus und kam nie zurück. Ein Brief mit rotem Siegel bringt dich auf die letzte Fähre zur Insel Dalbit. Zehn Tage, zehn Spiele: Wer übrig bleibt, hat keine Schulden mehr.",
+      ozellikler: ["Zehn Spiele für Geduld, Gleichgewicht, Rhythmus und Gedächtnis", "Gestalte deine eigene Figur: Gesicht, Haare, Kleidung, Armbinde", "Drei Enden und ein geheimes viertes", "Spiel mit Freunden über einen Raumcode", "Vier Schwierigkeitsgrade, darunter Albtraum"] } }
+};

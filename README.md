@@ -20,6 +20,12 @@ Yapımı süren oyunlarda `erkenErisim: true` satırı durur. Oyun bitince bu sa
 
 İstenmeyen bir yorum Firebase konsolunda `yorumlar` altından silinir.
 
+Hata raporları aynı veritabanında `hatalar` altında birikir. Onları sadece sen konsoldan görürsün.
+
+## Yenilik, çeviri ve fragman
+
+`oyunlar.js` içinde `YENILIKLER` güncelleme notlarını, `CEVIRI` İngilizce ve Almanca metinleri tutar. Bir oyunun `fragman` satırına YouTube linki ya da video dosyası yazılabilir.
+
 ## Blogger'a bağlamak
 
 Blogger'da Tema bölümünde önce yedek al, sonra **HTML'yi düzenle** ekranına `blogger-tema.xml` içeriğini yapıştır. Tema oyunları bu depodan çeker; `oyunlar.js` değişince Blogger da güncellenir.
