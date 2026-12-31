@@ -21,17 +21,17 @@ const OYUNLAR = [
     turler: ["Yarış"],
     adres: "https://zlothex.github.io/Fast-Lane-Kings/",
     kapak: "img/flk-kapak.webp",
-    kisa: "500 dolar ve paslı bir Hurda 84 ile başla, şehrin beş çetesini yen.",
-    uzun: "Açık haritada gez, sokak yarışlarına gir, kazandığın parayla arabanı topla. Drift, drag, sprint ve polis kovalamacaları seni bekliyor. Patronu yenersen bölge senin olur.",
+    kisa: "500 dolar ve bir Cingöz 124 ile başla, şehrin beş çetesini yen.",
+    uzun: "Cingöz 124'ünle şehre çık, sokak yarışlarına gir, kazandığın parayla arabanı güçlendir. Tur, sprint, drag ve drift yarışları seni bekliyor. Patronu yenersen bölge senin olur.",
     ozellikler: [
       "5 bölümlük kariyer, 30 sokak yarışı ve 5 patron",
       "19 semt, 4 köprü ve bir tünelden oluşan harita",
-      "14 araba, her birinin kendi motor sesi ve kokpiti var",
-      "Boya, jant, turbo, nitro ve gövde kitleri",
-      "Yağmur, kar, sis ve gece-gündüz döngüsü",
-      "Tekrar izleme ve foto modu"
+      "Cingöz 124: iç mekânı, sürücüsü ve gerçekçi motor sesiyle",
+      "Boya, jant, kaput, tampon, egzoz, turbo ve nitro",
+      "Yayalar, trafik ışıkları ve sinyal veren araçlarla canlı şehir",
+      "Serbest gezinti, hızlı yarış ve araba galerisi yakında açılacak"
     ],
-    tuslar: [["Gaz, fren", "W S"], ["Direksiyon", "A D"], ["Drift", "Boşluk"], ["Nitro", "Shift"], ["Kamera", "C"], ["Arkaya bak", "R"], ["Etkileşim", "E"], ["Harita", "M"], ["Yola dön", "T"], ["Vites düşür, yükselt", "Z X"], ["Duraklat", "P"]],
+    tuslar: [["Gaz, fren", "W S"], ["Direksiyon", "A D"], ["Drift", "Boşluk"], ["Nitro", "Shift"], ["Kamera", "C"], ["Arkaya bak", "R"], ["Sinyal", "Q F"], ["Etkileşim", "E"], ["Harita", "M"], ["Yola dön", "T"], ["Vites düşür, yükselt", "Z X"], ["Duraklat", "P"]],
     diller: "Türkçe, İngilizce",
     kol: true,
     resimler: ["img/flk-1.webp", "img/flk-2.webp", "img/flk-3.webp", "img/flk-4.webp"]
@@ -190,10 +190,14 @@ const YAKINDA = [
 
 /* Yenilikler sayfası. En yeni güncellemeyi en üste ekle. */
 const YENILIKLER = [
+  { oyun: "fast-lane-kings", surum: "4.2.0", tarih: "2026-12-31",
+    tr: ["Yeni araba: Cingöz 124", "Sürücü, sinyaller ve geri vites lambası", "Yayalar ve trafik ışıklarıyla canlı şehir", "Yeni motor sesi ve ağırlığa göre çarpışma"],
+    en: ["New car: Cingöz 124", "A driver, turn signals and reversing light", "A living city with pedestrians and traffic lights", "New engine sound and weight-based crashes"],
+    de: ["Neues Auto: Cingöz 124", "Fahrer, Blinker und Rückfahrlicht", "Lebendige Stadt mit Fußgängern und Ampeln", "Neuer Motorsound und Unfälle nach Gewicht"] },
   { oyun: "peron-11", surum: "", tarih: "2026-12-31",
-    tr: ["Pasaport damgaları ve hatıra defteri", "Jetonlu telefon ve yaz yolu", "Finalden sonra kişisel kartpostal", "Yeni müzikler ve dönem fotoğrafları"],
-    en: ["Passport stamps and a keepsake book", "Coin phone and the summer road", "A personal postcard after the ending", "New music and period photos"],
-    de: ["Passstempel und ein Erinnerungsbuch", "Münztelefon und die Sommerstrecke", "Eigene Postkarte nach dem Finale", "Neue Musik und Fotos aus der Zeit"] },
+    tr: ["Pasaport damgaları ve hatıra defteri", "Jetonlu telefon ve yaz yolu", "Finalden sonra kişisel kartpostal", "Koşuda daha akıcı kayma ve zıplama"],
+    en: ["Passport stamps and a keepsake book", "Coin phone and the summer road", "A personal postcard after the ending", "Smoother sliding and jumping while running"],
+    de: ["Passstempel und ein Erinnerungsbuch", "Münztelefon und die Sommerstrecke", "Eigene Postkarte nach dem Finale", "Flüssigeres Rutschen und Springen beim Laufen"] },
   { oyun: "fast-lane-kings", surum: "3.3.0", tarih: "2026-12-29",
     tr: ["Karanlık garaj stüdyosu ve yeni menüler", "Daha gerçekçi gece şehri ve ıslak yol", "Dükkânlara arabayla içeri girme", "Kazada kopan tampon ve kaput"],
     en: ["Dark garage studio and new menus", "More realistic night city and wet roads", "Drive straight into the shops", "Bumpers and hoods that break off in a crash"],
@@ -227,12 +231,12 @@ const YENILIKLER = [
 /* Oyun metinlerinin İngilizce ve Almancası. Çevirisi olmayan metin Türkçe görünür. */
 const CEVIRI = {
   "fast-lane-kings": {
-    en: { kisa: "Start with 500 dollars and a rusty Hurda 84, then beat the city's five crews.",
-      uzun: "Roam the open map, enter street races and put your winnings into your car. Drift, drag, sprints and police chases are waiting. Beat the boss and the district is yours.",
-      ozellikler: ["A 5-chapter career with 30 street races and 5 bosses", "A map with 19 districts, 4 bridges and a tunnel", "14 cars, each with its own engine sound and cockpit", "Paint, rims, turbo, nitro and body kits", "Rain, snow, fog and a day-night cycle", "Replays and photo mode"] },
-    de: { kisa: "Starte mit 500 Dollar und einem rostigen Hurda 84 und besiege die fünf Crews der Stadt.",
-      uzun: "Erkunde die offene Karte, fahr Straßenrennen und steck das Preisgeld in dein Auto. Drift, Drag, Sprints und Verfolgungsjagden warten. Besiegst du den Boss, gehört das Viertel dir.",
-      ozellikler: ["Karriere in 5 Kapiteln mit 30 Straßenrennen und 5 Bossen", "Karte mit 19 Vierteln, 4 Brücken und einem Tunnel", "14 Autos, jedes mit eigenem Motorsound und Cockpit", "Lack, Felgen, Turbo, Nitro und Bodykits", "Regen, Schnee, Nebel und Tag-Nacht-Wechsel", "Wiederholungen und Fotomodus"] } },
+    en: { kisa: "Start with 500 dollars and a Cingöz 124, then beat the city's five crews.",
+      uzun: "Take your Cingöz 124 into the city, enter street races and put your winnings into upgrades. Lap, sprint, drag and drift races are waiting. Beat the boss and the district is yours.",
+      ozellikler: ["A 5-chapter career with 30 street races and 5 bosses", "A map with 19 districts, 4 bridges and a tunnel", "The Cingöz 124 with a full interior, a driver and realistic engine sound", "Paint, rims, hood, bumper, exhaust, turbo and nitro", "A living city with pedestrians, traffic lights and cars that signal", "Free roam, quick race and the car gallery open soon"] },
+    de: { kisa: "Starte mit 500 Dollar und einem Cingöz 124 und besiege die fünf Crews der Stadt.",
+      uzun: "Fahr mit deinem Cingöz 124 in die Stadt, gewinne Straßenrennen und steck das Preisgeld in dein Auto. Rundkurs, Sprint, Drag und Drift warten. Besiegst du den Boss, gehört das Viertel dir.",
+      ozellikler: ["Karriere in 5 Kapiteln mit 30 Straßenrennen und 5 Bossen", "Karte mit 19 Vierteln, 4 Brücken und einem Tunnel", "Der Cingöz 124 mit Innenraum, Fahrer und realistischem Motorsound", "Lack, Felgen, Haube, Stoßstange, Auspuff, Turbo und Nitro", "Lebendige Stadt mit Fußgängern, Ampeln und blinkenden Autos", "Freie Fahrt, Schnellrennen und Autogalerie öffnen bald"] } },
   "peron-11": {
     en: { kisa: "1961. A wooden suitcase, a train, a missing older brother.",
       uzun: "In the attic of her grandfather Yusuf, Elif finds a locked suitcase. When it opens you are back in 1961: catch the train from Sirkeci to Munich and find your way in a country whose language you don't speak.",
