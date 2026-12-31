@@ -10,6 +10,8 @@ Qulvaris Studios oyunlarının vitrini. Kurulum gerektirmeyen düz HTML, CSS ve 
 
 Çıkacak oyunlar aynı dosyada `YAKINDA` içinde. `tarih: "2027-02-01"` yazılınca geri sayım görünür.
 
+Yapımı süren oyunlarda `erkenErisim: true` satırı durur. Oyun bitince bu satırı sil; not ve filigran kalkar.
+
 ## Yorumları açmak
 
 1. Firebase'de bir Realtime Database aç.

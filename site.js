@@ -11,6 +11,7 @@
   const oku = k => { try { return localStorage.getItem(k) } catch { return null } };
   const yaz = (k, v) => { try { localStorage.setItem(k, v) } catch {} };
   const OYNA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg>';
+  const filigran = o => o.erkenErisim ? '<span class="filigran">Erken erişim</span>' : '';
   let tur = 'Tümü', onbellek = {}, sonSayfa = '';
 
   /* ---------- Yorum verisi ---------- */
@@ -31,9 +32,10 @@
       <div class="acilis"><div><h1>Oyununu seç, hemen oyna</h1><p>Hepsi tarayıcıda açılır. Kurulum ve üyelik yok.</p></div>
       <div class="turler" role="group" aria-label="Oyun türü">${turler.map(t => `<button type="button" aria-pressed="${t === tur}">${kacis(t)}</button>`).join('')}</div></div>
       <div id="liste"></div><p class="gizli" id="sonuc" aria-live="polite"></p>
-      <section id="yakinda" aria-labelledby="yb"><h2 class="baslik" id="yb">Yakında</h2><div class="gelecek">${YAKINDA.map(y => `
+      <p class="dipnot">Erken erişim etiketli oyunlar hâlâ yapım aşamasında. Oynarken hatalarla karşılaşabilirsin.</p>
+      ${!YAKINDA.length ? '' : `<section id="yakinda" aria-labelledby="yb"><h2 class="baslik" id="yb">Yakında</h2><div class="gelecek">${YAKINDA.map(y => `
         <article><div class="kapak"><img src="${y.kapak}" alt="" loading="lazy"><span>${sayac(y.tarih)}</span></div>
-        <h3>${kacis(y.ad)}</h3><p>${kacis(y.kisa)}</p></article>`).join('')}</div></section>`;
+        <h3>${kacis(y.ad)}</h3><p>${kacis(y.kisa)}</p></article>`).join('')}</div></section>`}`;
     $('.turler').onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
       tur = b.textContent;
@@ -50,8 +52,8 @@
     const q = kucult(ara.value.trim());
     const l = OYUNLAR.filter(o => (tur === 'Tümü' || o.turler.includes(tur)) && kucult([o.ad, o.kisa, ...o.turler].join(' ')).includes(q));
     const mozaik = !q && tur === 'Tümü' && l.length > 3;
-    $('#liste').innerHTML = l.length ? `<div class="vitrin${mozaik ? ' mozaik' + (l.length === 4 ? ' dort' : '') : ''}">${l.map(o => `
-      <a class="oyun" href="#/oyun/${o.id}"><img src="${o.kapak}" alt=""><div class="yazi"><h2>${kacis(o.ad)}</h2>
+    $('#liste').innerHTML = l.length ? `<div class="vitrin${mozaik ? ' mozaik' + (l.length === 4 ? ' dort' : l.length > 5 ? ' son' + (l.length - 5) % 4 : '') : ''}">${l.map(o => `
+      <a class="oyun" href="#/oyun/${o.id}"><img src="${o.kapak}" alt="">${filigran(o)}<div class="yazi"><h2>${kacis(o.ad)}</h2>
       <div class="bilgi"><span>${kacis(o.turler.join(', '))}</span><span class="yildiz" data-puan="${o.id}"></span></div>
       <p class="kisa">${kacis(o.kisa)}</p><span class="dugme" aria-hidden="true">${OYNA}Oyuna git</span></div></a>`).join('')}</div>`
       : `<p class="bos">Aramana uyan oyun yok. Başka bir ad dene ya da türü "Tümü" yap.</p>`;
@@ -71,10 +73,11 @@
         <button type="button" data-is="tam">Tam ekran</button>
         <button type="button" data-is="paylas">Bağlantıyı kopyala</button>
         <a href="${o.adres}" target="_blank" rel="noopener">Yeni sekmede aç</a></div>
+      ${o.erkenErisim ? '<p class="erken"><strong>Erken erişim</strong> Bu oyun hâlâ yapım aşamasında. Oynarken hatalarla karşılaşabilirsin, bazı bölümler değişebilir.</p>' : ''}
       <div class="ayrinti"><div><h2>Oyun hakkında</h2><p>${kacis(o.uzun)}</p>
         ${o.uyari ? `<p class="uyari">${kacis(o.uyari)}</p>` : ''}
         <h2>Neler var</h2><ul class="ozellik">${o.ozellikler.map(x => `<li>${kacis(x)}</li>`).join('')}</ul></div>
-        <div><h2>Kontroller</h2><dl>${o.tuslar.map(([a, t]) => `<dt>${kacis(a)}</dt><dd>${/^[A-ZŞ←→↓↑]( [A-Z←→↓↑])*$|^(Shift|Boşluk)$/.test(t) ? t.split(' ').map(k => `<kbd>${k}</kbd>`).join('') : kacis(t)}</dd>`).join('')}</dl>
+        <div><h2>Kontroller</h2><dl>${o.tuslar.map(([a, t]) => `<dt>${kacis(a)}</dt><dd>${/^[A-ZŞ←→↓↑]( [A-Z←→↓↑])*$|^(Shift|Boşluk|Esc)$/.test(t) ? t.split(' ').map(k => `<kbd>${k}</kbd>`).join('') : kacis(t)}</dd>`).join('')}</dl>
         <h2>Bilgiler</h2><dl><dt>Diller</dt><dd>${kacis(o.diller)}</dd><dt>Oyun kolu</dt><dd>${o.kol ? 'Destekleniyor' : 'Yok'}</dd><dt>Yapımcı</dt><dd>Qulvaris Studios</dd></dl></div></div>
       <h2 class="baslik">Ekran görüntüleri</h2>
       <div class="resimler">${o.resimler.map((r, i) => `<button type="button" data-no="${i}" aria-label="${i + 1}. görüntüyü büyüt"><img src="${r}" alt="" loading="lazy"></button>`).join('')}</div>
@@ -82,7 +85,7 @@
 
     const sahne = $('.sahne'), kapat = $('[data-is=kapat]', ana);
     const perde = () => {
-      sahne.innerHTML = `<img src="${o.kapak}" alt=""><div class="perde"><h1>${kacis(o.ad)}</h1><p>${kacis(o.kisa)}</p>
+      sahne.innerHTML = `<img src="${o.kapak}" alt="">${filigran(o)}<div class="perde"><h1>${kacis(o.ad)}</h1><p>${kacis(o.kisa)}</p>
         <div class="sira"><button class="dugme" type="button" data-oyna="">${OYNA}Oyna</button><button class="dugme ikinci" type="button" data-oyna="tam">Tam ekran oyna</button></div></div>`;
       kapat.hidden = true;
     };
@@ -93,7 +96,7 @@
       f.allow = 'fullscreen; gamepad; autoplay; pointer-lock; clipboard-write; web-share';
       f.allowFullscreen = true;
       f.onload = () => f.focus();
-      sahne.replaceChildren(f); kapat.hidden = false;
+      sahne.innerHTML = filigran(o); sahne.prepend(f); kapat.hidden = false;
     };
     const tamEkran = () => {
       baslat();
@@ -181,11 +184,12 @@
     document.title = o ? `${o.ad} | Qulvaris` : 'Qulvaris: tarayıcıda oynanan oyunlar';
     const y = h === 'yakinda';
     document.querySelectorAll('.ust nav a').forEach((a, i) => (i === 1) === y ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    if (y) $('#yakinda').scrollIntoView(); else scrollTo({ top: 0, behavior: 'instant' });
+    if (y && $('#yakinda')) $('#yakinda').scrollIntoView(); else scrollTo({ top: 0, behavior: 'instant' });
     if (sonSayfa && sayfa !== sonSayfa) ana.focus({ preventScroll: true });
     sonSayfa = sayfa;
   }
   ara.oninput = () => { if (sonSayfa !== 'vitrin') { location.hash = '#/'; yol(); ara.focus() } listele() };
+  if (!YAKINDA.length) $('.ust nav a[href$="#/yakinda"]')?.remove();
   addEventListener('hashchange', yol);
   yol();
 })();

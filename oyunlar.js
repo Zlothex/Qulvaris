@@ -1,12 +1,13 @@
 /* ---------------------------------------------------------------
    Sitenin bütün içeriği bu dosyada. Yeni oyun eklemek için
    OYUNLAR içindeki bir bloğu kopyalayıp bilgilerini değiştir.
+   Oyun bitince erkenErisim satırını sil: not ve filigran kalkar.
    --------------------------------------------------------------- */
 
 const AYARLAR = {
   // Firebase Realtime Database adresi. Boşsa yorumlar kapalı görünür.
   // Örnek: "https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app"
-  firebase: "",
+  firebase: "https://qulvaris-default-rtdb.europe-west1.firebasedatabase.app",
   // Aynı tarayıcıdan aynı oyuna kaç saatte bir yorum yazılabilir
   yorumBekleme: 24
 };
@@ -14,6 +15,7 @@ const AYARLAR = {
 const OYUNLAR = [
   {
     id: "fast-lane-kings",
+    erkenErisim: true,
     ad: "Fast Lane Kings",
     turler: ["Yarış"],
     adres: "https://zlothex.github.io/Fast-Lane-Kings/",
@@ -55,6 +57,7 @@ const OYUNLAR = [
   },
   {
     id: "bring-it-broken",
+    erkenErisim: true,
     ad: "Bring It Broken",
     turler: ["Simülasyon"],
     adres: "https://zlothex.github.io/Bring-It-Broken/",
@@ -76,6 +79,7 @@ const OYUNLAR = [
   },
   {
     id: "the-drained",
+    erkenErisim: true,
     ad: "The Drained",
     turler: ["Korku", "Hikâye"],
     adres: "https://zlothex.github.io/The-Drained/",
@@ -97,6 +101,7 @@ const OYUNLAR = [
   },
   {
     id: "snip-glow",
+    erkenErisim: true,
     ad: "Snip & Glow",
     turler: ["Simülasyon"],
     adres: "https://zlothex.github.io/Snip-Glow/",
@@ -115,12 +120,51 @@ const OYUNLAR = [
     diller: "Türkçe, İngilizce",
     kol: false,
     resimler: ["img/snip-1.webp", "img/snip-2.webp", "img/snip-3.webp", "img/snip-4.webp"]
+  },
+  {
+    id: "five-days-on-titanic",
+    ad: "Five Days on Titanic",
+    turler: ["Hikâye"],
+    adres: "https://zlothex.github.io/FiveDaysOnTitanic/",
+    kapak: "img/titanic-kapak.webp",
+    kisa: "1912. Beş gün, yirmi filika, bir şans.",
+    uzun: "Gemi kalkmadan limana yetiş, sonra beş günü gemide yaşa. Günün görevlerini bitir, insanlarla konuş ve verdiğin kararlarla son geceye hazırlan.",
+    ozellikler: [
+      "İki karakter: gemi işçisi ve çocuk bakıcısı",
+      "25 hikâye olayı ve farklı sonlar",
+      "Sıradaki işi gösteren görev defteri",
+      "Geminin gerçek hikâyesini anlatan bölüm"
+    ],
+    tuslar: [["Yürü", "← →"], ["Zıpla", "Boşluk"], ["Etkileşim", "E"], ["Harita", "M"], ["Defter", "J"]],
+    diller: "Türkçe, İngilizce, Almanca, Fransızca, İspanyolca",
+    kol: true,
+    resimler: ["img/titanic-1.webp", "img/titanic-2.webp", "img/titanic-3.webp", "img/titanic-4.webp"]
+  },
+  {
+    id: "korean-game",
+    erkenErisim: true,
+    ad: "Korean Game",
+    turler: ["Hikâye"],
+    adres: "https://zlothex.github.io/Korean-Game/",
+    kapak: "img/korean-kapak.webp",
+    kisa: "Yüz borçlu, on gün, on oyun. Maskelerden biri kardeşin.",
+    uzun: "Üç kış önce kardeşin Haru karlı bir gecede evden çıktı ve dönmedi. Kırmızı mühürlü bir mektup seni Dalbit Adası'na götüren son vapura bindiriyor. On gün, on oyun: sonuncu kalanın borcu silinir.",
+    ozellikler: [
+      "Sabır, denge, ritim ve hafıza isteyen on oyun",
+      "Kendi karakterini tasarla: yüz, saç, kıyafet, kol bandı",
+      "Üç son ve gizli bir dördüncüsü",
+      "Oda koduyla arkadaşlarınla oyna",
+      "Kâbus dahil dört zorluk seviyesi"
+    ],
+    tuslar: [["Yürü", "W A S D"], ["Etkileşim", "E"], ["Koş", "Shift"], ["Nişan al, çiz", "Fareyi basılı tut"], ["Duraklat", "Esc"]],
+    diller: "Türkçe, İngilizce, Almanca",
+    kol: true,
+    resimler: ["img/korean-1.webp", "img/korean-2.webp"]
   }
 ];
 
-/* Yakında bölümü. Çıkış günü belli olunca tarih: "2027-02-01" yaz,
+/* Yakında bölümü. Liste boşsa bölüm sitede görünmez. Çıkış günü belli olunca tarih: "2027-02-01" yaz,
    geri sayım kendiliğinden görünür. */
 const YAKINDA = [
-  { ad: "Korean Game", tur: "Hikâye", kapak: "img/korean-kapak.webp", kisa: "Yüz borçlu, on gün, on oyun. Maskelerden biri kardeşin.", tarih: "" },
-  { ad: "Five Days on Titanic", tur: "Hikâye", kapak: "img/titanic-kapak.webp", kisa: "1912. Beş gün, yirmi filika, bir şans.", tarih: "" }
+  // { ad: "Oyun adı", kapak: "img/resim.webp", kisa: "Tek cümlelik tanıtım.", tarih: "2027-02-01" }
 ];

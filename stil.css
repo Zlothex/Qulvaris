@@ -158,3 +158,10 @@ legend{font-weight:600;padding:0;margin-bottom:2px}
 .blogyazi img{width:auto;height:auto;max-width:100%}
 .blogyazi iframe{max-width:100%}
 .blogyazi:not(.acik){padding-block:0}
+/* Erken erişim */
+.filigran{position:absolute;z-index:2;left:14px;top:14px;padding:4px 12px;border:1px solid #c3a3ff80;border-radius:99px;background:#1a0f3ae0;color:#e3d4ff;font-size:15px;font-weight:600;line-height:1.5;pointer-events:none}
+.sahne iframe~.filigran{top:auto;bottom:10px;left:10px;padding:2px 10px;font-size:13px;opacity:.6}
+.dipnot{margin-top:20px;color:var(--sis)}
+.erken{margin-top:24px;padding:16px 20px;border:1px solid #5b3f9c;border-radius:8px;background:#130b2c}
+.erken strong{color:var(--lila);margin-right:8px}
+@media(min-width:1001px){.vitrin.son1 .oyun:last-child{grid-column:span 4}.vitrin.son2 .oyun:nth-last-child(-n+2),.vitrin.son3 .oyun:last-child{grid-column:span 2}}
