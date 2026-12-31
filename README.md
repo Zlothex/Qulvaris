@@ -18,6 +18,10 @@ Qulvaris Studios oyunlarının vitrini. Kurulum gerektirmeyen düz HTML, CSS ve 
 
 İstenmeyen bir yorum Firebase konsolunda `yorumlar` altından silinir.
 
+## Blogger'a bağlamak
+
+Blogger'da Tema bölümünde önce yedek al, sonra **HTML'yi düzenle** ekranına `blogger-tema.xml` içeriğini yapıştır. Tema oyunları bu depodan çeker; `oyunlar.js` değişince Blogger da güncellenir.
+
 ## Lisanslar
 
 Yazı tipleri: Orbitron ve Exo 2 (SIL Open Font License, `fonts/`). Oyunlar, görseller ve logo © Qulvaris Studios.

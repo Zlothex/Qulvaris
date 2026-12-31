@@ -34,6 +34,26 @@ const OYUNLAR = [
     resimler: ["img/flk-1.webp", "img/flk-2.webp", "img/flk-3.webp", "img/flk-4.webp"]
   },
   {
+    id: "peron-11",
+    ad: "Peron 11",
+    turler: ["Hikâye", "Bulmaca"],
+    adres: "https://zlothex.github.io/Peron11/",
+    kapak: "img/peron-kapak.webp",
+    kisa: "1961. Tahta bir bavul, bir tren, kayıp bir ağabey.",
+    uzun: "Elif, dedesi Yusuf'un tavan arasında kilitli bir bavul bulur. Kilit açılınca 1961'e dönersin: Sirkeci'den Münih'e giden trene yetişecek, dilini bilmediğin bir ülkede yolunu bulacaksın.",
+    ozellikler: [
+      "Bulmaca ve koşu dolu 5 bölümlük hikâye",
+      "Dönemden gerçek fotoğraflar ve 8 mm filmlerle dolu hatıra defteri",
+      "Pasaportunda toplanacak 18 damga",
+      "Finalden sonra kendi hatıra kartpostalın",
+      "Bir kez açtıktan sonra internetsiz oynanır"
+    ],
+    tuslar: [["Yürü", "← →"], ["Etkileşim", "Boşluk"], ["Koşuda zıpla", "Boşluk"], ["Koşuda kay", "↓"], ["Yana geç", "X"]],
+    diller: "Türkçe, Almanca, İngilizce",
+    kol: true,
+    resimler: ["img/peron-1.webp", "img/peron-2.webp", "img/peron-3.webp", "img/peron-4.webp"]
+  },
+  {
     id: "bring-it-broken",
     ad: "Bring It Broken",
     turler: ["Simülasyon"],
@@ -101,7 +121,6 @@ const OYUNLAR = [
 /* Yakında bölümü. Çıkış günü belli olunca tarih: "2027-02-01" yaz,
    geri sayım kendiliğinden görünür. */
 const YAKINDA = [
-  { ad: "Peron 11", tur: "Hikâye", kapak: "img/peron-kapak.webp", kisa: "1961. Tahta bir bavul, bir tren, kayıp bir ağabey.", tarih: "" },
   { ad: "Korean Game", tur: "Hikâye", kapak: "img/korean-kapak.webp", kisa: "Yüz borçlu, on gün, on oyun. Maskelerden biri kardeşin.", tarih: "" },
   { ad: "Five Days on Titanic", tur: "Hikâye", kapak: "img/titanic-kapak.webp", kisa: "1912. Beş gün, yirmi filika, bir şans.", tarih: "" }
 ];

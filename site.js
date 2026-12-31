@@ -1,4 +1,7 @@
 (() => {
+  // Site Blogger'dan açılsa da resimler bu dosyanın yanından gelir
+  const taban = document.currentScript.src, tam = y => new URL(y, taban).href;
+  for (const o of [...OYUNLAR, ...YAKINDA]) { o.kapak = tam(o.kapak); if (o.resimler) o.resimler = o.resimler.map(tam) }
   const $ = (s, k = document) => k.querySelector(s);
   const ana = $('#icerik'), ara = $('#ara'), buyut = $('#buyut');
   const DB = AYARLAR.firebase.replace(/\/+$/, '');
@@ -47,7 +50,7 @@
     const q = kucult(ara.value.trim());
     const l = OYUNLAR.filter(o => (tur === 'Tümü' || o.turler.includes(tur)) && kucult([o.ad, o.kisa, ...o.turler].join(' ')).includes(q));
     const mozaik = !q && tur === 'Tümü' && l.length > 3;
-    $('#liste').innerHTML = l.length ? `<div class="vitrin${mozaik ? ' mozaik' : ''}">${l.map(o => `
+    $('#liste').innerHTML = l.length ? `<div class="vitrin${mozaik ? ' mozaik' + (l.length === 4 ? ' dort' : '') : ''}">${l.map(o => `
       <a class="oyun" href="#/oyun/${o.id}"><img src="${o.kapak}" alt=""><div class="yazi"><h2>${kacis(o.ad)}</h2>
       <div class="bilgi"><span>${kacis(o.turler.join(', '))}</span><span class="yildiz" data-puan="${o.id}"></span></div>
       <p class="kisa">${kacis(o.kisa)}</p><span class="dugme" aria-hidden="true">${OYNA}Oyuna git</span></div></a>`).join('')}</div>`
@@ -71,7 +74,7 @@
       <div class="ayrinti"><div><h2>Oyun hakkında</h2><p>${kacis(o.uzun)}</p>
         ${o.uyari ? `<p class="uyari">${kacis(o.uyari)}</p>` : ''}
         <h2>Neler var</h2><ul class="ozellik">${o.ozellikler.map(x => `<li>${kacis(x)}</li>`).join('')}</ul></div>
-        <div><h2>Kontroller</h2><dl>${o.tuslar.map(([a, t]) => `<dt>${kacis(a)}</dt><dd>${/^[A-ZŞ]( [A-Z])*$|^(Shift|Boşluk)$/.test(t) ? t.split(' ').map(k => `<kbd>${k}</kbd>`).join('') : kacis(t)}</dd>`).join('')}</dl>
+        <div><h2>Kontroller</h2><dl>${o.tuslar.map(([a, t]) => `<dt>${kacis(a)}</dt><dd>${/^[A-ZŞ←→↓↑]( [A-Z←→↓↑])*$|^(Shift|Boşluk)$/.test(t) ? t.split(' ').map(k => `<kbd>${k}</kbd>`).join('') : kacis(t)}</dd>`).join('')}</dl>
         <h2>Bilgiler</h2><dl><dt>Diller</dt><dd>${kacis(o.diller)}</dd><dt>Oyun kolu</dt><dd>${o.kol ? 'Destekleniyor' : 'Yok'}</dd><dt>Yapımcı</dt><dd>Qulvaris Studios</dd></dl></div></div>
       <h2 class="baslik">Ekran görüntüleri</h2>
       <div class="resimler">${o.resimler.map((r, i) => `<button type="button" data-no="${i}" aria-label="${i + 1}. görüntüyü büyüt"><img src="${r}" alt="" loading="lazy"></button>`).join('')}</div>

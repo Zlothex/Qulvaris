@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' lang='tr' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width,initial-scale=1' name='viewport'/>
+<title><data:view.title.escaped/></title>
+<b:include data='blog' name='all-head-content'/>
+<meta content='#04030d' name='theme-color'/>
+<link href='https://zlothex.github.io/Qulvaris/img/logo.svg' rel='icon' type='image/svg+xml'/>
+<link href='https://zlothex.github.io/Qulvaris/stil.css' rel='stylesheet'/>
+<b:skin version='1.0.0'><![CDATA[
+body{background:#04030d;color:#eafcff}
+]]></b:skin>
+</head>
+<body>
+<header class="ust">
+  <b:if cond='data:view.isSingleItem'><a class="marka" expr:href='data:blog.homepageUrl + "#/"' aria-label="Qulvaris ana sayfa">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#halkalar"/></svg>
+    <span>QULVARIS</span>
+  </a>
+  <nav aria-label="Ana menü"><a expr:href='data:blog.homepageUrl + "#/"'>Oyunlar</a><a expr:href='data:blog.homepageUrl + "#/yakinda"'>Yakında</a></nav><b:else/><a class="marka" href="#/" aria-label="Qulvaris ana sayfa">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#halkalar"/></svg>
+    <span>QULVARIS</span>
+  </a>
+  <nav aria-label="Ana menü"><a href="#/">Oyunlar</a><a href="#/yakinda">Yakında</a></nav></b:if>
+  <b:if cond='!data:view.isSingleItem'><label class="ara"><span class="gizli">Oyun ara</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+    <input id="ara" type="search" placeholder="Oyun ara" autocomplete="off"/></label></b:if>
+</header>
+<b:if cond='!data:view.isSingleItem'><main id='icerik' tabindex='-1'></main></b:if>
+<div class='blogyazi'>
+<b:section id='yazilar' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Yazılar' type='Blog' version='2'>
+<b:includable id='main'>
+<b:if cond='data:view.isSingleItem'>
+<b:loop values='data:posts' var='post'>
+<article><h1><data:post.title/></h1><data:post.body/></article>
+</b:loop>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+</div>
+<footer class="alt"><span>© 2026 Qulvaris Studios. Tüm hakları saklıdır.</span><a href="https://www.youtube.com/@zlothex" target="_blank" rel="noopener">YouTube</a></footer>
+<dialog id="buyut" aria-label="Ekran görüntüsü"><img alt=""/><button type="button" data-is="onceki" aria-label="Önceki görüntü">‹</button><button type="button" data-is="sonraki" aria-label="Sonraki görüntü">›</button><button type="button" data-is="kapat" aria-label="Kapat">×</button></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gecis" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ee7ff"/><stop offset="1" stop-color="#9b5cff"/></linearGradient></defs>
+  <symbol id="halkalar" viewBox="0 0 120 120">
+    <g fill="none"><circle cx="60" cy="60" r="15" stroke="#5ae6f2" stroke-width="4.6"/><circle cx="60" cy="60" r="25" stroke="#7446c0" stroke-width="4"/><circle cx="60" cy="60" r="35" stroke="#347f8f" stroke-width="3.4"/><circle cx="60" cy="60" r="44" stroke="#3b2468" stroke-width="2.6"/></g>
+    <circle cx="60" cy="60" r="7" fill="url(#gecis)"/>
+    <g class="uydu"><circle cx="60" cy="8" r="6" fill="url(#gecis)"/><circle cx="15" cy="86" r="6" fill="url(#gecis)"/><circle cx="105" cy="86" r="6" fill="url(#gecis)"/></g>
+  </symbol>
+</svg>
+<b:if cond='!data:view.isSingleItem'>
+<script charset='utf-8' src='https://zlothex.github.io/Qulvaris/oyunlar.js'></script>
+<script charset='utf-8' src='https://zlothex.github.io/Qulvaris/site.js'></script>
+</b:if>
+</body>
+</html>
