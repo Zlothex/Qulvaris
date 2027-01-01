@@ -8,6 +8,16 @@ const AYARLAR = {
   // Firebase Realtime Database adresi. Boşsa yorumlar kapalı görünür.
   // Örnek: "https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app"
   firebase: "https://qulvaris-default-rtdb.europe-west1.firebasedatabase.app",
+  // Firebase web ayarı (herkese açık; gizli anahtar değildir). Giriş için kullanılır.
+  giris: {
+    apiKey: "AIzaSyANzx6f8avnoBPbiwEM2vbwZtAQ_gzRIRc",
+    authDomain: "qulvaris.firebaseapp.com",
+    databaseURL: "https://qulvaris-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "qulvaris",
+    storageBucket: "qulvaris.firebasestorage.app",
+    messagingSenderId: "711408033699",
+    appId: "1:711408033699:web:1da27d24b2606447e10416"
+  },
   // Aynı tarayıcıdan aynı oyuna kaç saatte bir yorum yazılabilir
   yorumBekleme: 24
 };
@@ -38,7 +48,7 @@ const OYUNLAR = [
   },
   {
     id: "peron-11",
-    fragman: "video/peron-11.mp4",
+    fragman: "https://youtu.be/WtpsLc7SNa8",
     // Hareketli kapak: 1280x720 sahne. Bantlar yana akar, sn = bir turun süresi.
     sahne: {
       bantlar: [

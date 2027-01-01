@@ -226,3 +226,6 @@ legend{font-weight:600;padding:0;margin-bottom:2px}
 @media(prefers-reduced-motion:reduce){.canli{display:none}}
 @container (max-aspect-ratio:1/1){.kadraj{left:62cqw;transform:translate(-70.6%,-50%)}}
 .sahne .canli::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,6,16,.86),rgba(10,6,16,.4) 42%,transparent 70%)}
+.giris{height:42px;max-width:220px;padding:0 14px;border:1px solid var(--cizgi);border-radius:6px;background:none;color:var(--sis);font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.giris:hover{background:var(--yuzey2);color:var(--buz)}
+.giris.acik{border-color:var(--turkuaz);color:var(--buz)}

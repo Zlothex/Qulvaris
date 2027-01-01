@@ -87,6 +87,36 @@
   const nav = $('nav', ust);
   const dilKutu = document.createElement('div');
   dilKutu.className = 'dil'; dilKutu.setAttribute('role', 'group'); ust.append(dilKutu);
+
+  /* ---------- Giriş (Google). Modül ilk açılışta yüklenir, oturum hatırlanır. ---------- */
+  const girisDugme = document.createElement('button');
+  girisDugme.type = 'button'; girisDugme.className = 'giris';
+  ust.insertBefore(girisDugme, dilKutu);
+  const GIRIS = { tr: ['Giriş yap', 'Çıkış yap'], en: ['Sign in', 'Sign out'], de: ['Anmelden', 'Abmelden'] };
+  let oturum = null, kullanici = null;
+  function girisCiz() {
+    const g = GIRIS[dil] || GIRIS.en;
+    girisDugme.textContent = kullanici ? (kullanici.displayName || kullanici.email || g[0]) : g[0];
+    girisDugme.title = kullanici ? g[1] : g[0];
+    girisDugme.classList.toggle('acik', !!kullanici);
+  }
+  async function girisHazirla() {
+    if (oturum) return oturum;
+    const m = await import('./giris.js');
+    oturum = m.baslat(AYARLAR.giris, dil, u => { kullanici = u; girisCiz(); });
+    return oturum;
+  }
+  girisDugme.onclick = async () => {
+    try {
+      const o = await girisHazirla();
+      if (kullanici) await o.cik(); else await o.gir();
+    } catch (e) {
+      if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) return;
+      bildirim.innerHTML = `<span><b>${dil === 'tr' ? 'Giriş yapılamadı, tekrar dene.' : dil === 'de' ? 'Anmeldung fehlgeschlagen.' : 'Sign-in failed, try again.'}</b></span>`;
+      bildirim.classList.add('gor'); clearTimeout(bildirimSaat); bildirimSaat = setTimeout(() => bildirim.classList.remove('gor'), 3800);
+    }
+  };
+  girisHazirla().catch(() => {});
   dilKutu.onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.dil !== dil) dilSec(b.dataset.dil) };
   function cerceve() {
     document.documentElement.lang = dil;
@@ -95,8 +125,9 @@
     dilKutu.setAttribute('aria-label', M.dil);
     dilKutu.innerHTML = [['tr', 'Türkçe'], ['en', 'English'], ['de', 'Deutsch']].map(([k, a]) => `<button type="button" data-dil="${k}" lang="${k}" aria-label="${a}" title="${a}" aria-pressed="${k === dil}">${k.toUpperCase()}</button>`).join('');
     ara.placeholder = M.ara; $('.ara .gizli').textContent = M.ara;
+    girisCiz();
     const atla = $('.atla'); if (atla) atla.textContent = M.atla;
-    $('.alt span').textContent = `© 2026 Qulvaris Studios. ${M.haklar}`;
+    $('.alt span').textContent = `© 2027 Qulvaris Studios. ${M.haklar}`;
     $('[data-is=onceki]', buyut).setAttribute('aria-label', M.onceki); $('[data-is=sonraki]', buyut).setAttribute('aria-label', M.sonraki); $('[data-is=kapat]', buyut).setAttribute('aria-label', M.kapatD);
   }
   function dilSec(d) {
